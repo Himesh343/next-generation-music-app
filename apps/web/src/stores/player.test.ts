@@ -92,3 +92,18 @@ describe('player store', () => {
     expect(s().volume).toBe(0);
   });
 });
+
+import { parsePersistedPlayer, serializePlayer } from './player';
+
+describe('player persistence', () => {
+  it('round-trips queue, index and position, and rejects garbage', () => {
+    const raw = serializePlayer({ queue: [t('a'), t('b')], currentIndex: 1, position: 42.7, volume: 0.5, shuffle: true, repeat: 'ALL' });
+    const p = parsePersistedPlayer(raw)!;
+    expect(p.queue.map((x) => x.id)).toEqual(['a', 'b']);
+    expect(p.currentIndex).toBe(1);
+    expect(p.position).toBe(42);
+    expect(p.repeat).toBe('ALL');
+    expect(parsePersistedPlayer('not json')).toBeNull();
+    expect(parsePersistedPlayer(JSON.stringify({ queue: [], currentIndex: 0 }))).toBeNull();
+  });
+});

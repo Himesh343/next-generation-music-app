@@ -1,0 +1,49 @@
+.root { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.drop {
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.drop:hover, .dragging { border-color: var(--primary); background: var(--elevated); }
+.drop:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.dropTitle { font-size: var(--text-lg); margin: 0 0 var(--space-2); color: var(--text); }
+.hint { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.btn, .btnGhost {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  color: var(--text);
+}
+.btn { background: var(--primary); border: 1px solid var(--primary); }
+.btnGhost { background: transparent; border: 1px solid var(--border); }
+.btn:focus-visible, .btnGhost:focus-visible, .link:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+
+.summary { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.error { margin: 0; font-size: var(--text-sm); color: var(--danger); }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); }
+.itemHead, .itemFoot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-sm); }
+.size { flex-shrink: 0; font-size: var(--text-xs); color: var(--muted); }
+
+.bar { height: 6px; background: var(--elevated); border-radius: var(--radius-full); overflow: hidden; margin: var(--space-2) 0; }
+.fill { height: 100%; background: var(--gradient); transition: width 0.2s; }
+.fill.failed { background: var(--danger); }
+.fill.dup { background: var(--muted); }
+
+.status { font-size: var(--text-xs); color: var(--muted); }
+.status.failed { color: var(--danger); }
+.status.done { color: var(--secondary); }
+
+.rowActions { display: flex; gap: var(--space-3); flex-shrink: 0; }
+.link { background: none; border: 0; padding: 0; font: inherit; font-size: var(--text-xs); color: var(--primary); cursor: pointer; text-decoration: underline; }
