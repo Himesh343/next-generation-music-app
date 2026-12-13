@@ -4,8 +4,8 @@
 |---|---|---|
 | 1 | Architecture, DB schema, API contract, design system docs | **Done** |
 | 2 | Foundation: monorepo, Docker Compose (Postgres/Redis/MinIO), NestJS skeleton, Prisma schema, shared package, CI | **Done** |
-| 3 | Auth + users | Backend **done in this PR** (register/login/refresh/logout/reset, users/settings, health); web and mobile auth screens scaffolded, wiring/polish remaining |
-| 4 | Upload and media processing | Planned |
+| 3 | Auth + users | Backend **done** (register/login/refresh/logout/reset, users/settings, health); web and mobile auth screens scaffolded, wiring/polish remaining |
+| 4 | Upload and media processing | Backend **done** (uploads, worker, signed streaming); multipart, HLS playlist signing and upload UI remaining |
 | 5 | Library, search, streaming | Planned |
 | 6 | Playlists, favorites, history, queue, video | Planned |
 | 7 | Sync, devices, offline downloads, storage mgmt | Planned |
@@ -17,12 +17,18 @@
 - E2E tests for refresh reuse detection.
 
 ## Phase 4 - Upload and media pipeline
-- Upload module: init, parts, complete, abort, list by batch; quota and format validation.
-- Storage abstraction (S3 driver, presign, HEAD, multipart).
-- BullMQ worker entrypoint, process-media job, retry/backoff, cleanup of stale sessions.
-- ffprobe + music-metadata extraction, artwork, AAC transcode, thumbnails, HLS ladder.
-- sha256 verification and duplicate handling; storage_usage accounting.
-- Web: drag-drop/folder bulk upload tray with resumable parts; mobile picker.
+Done:
+- Upload module: create (presigned PUT), complete (size integrity check), retry, abort, list by batch; MIME+extension+size validation; quota.
+- Storage abstraction (S3 driver: presign, HEAD, download/upload for the worker).
+- BullMQ worker entrypoint (`main.worker.ts`), idempotent jobs, 3 attempts with exponential backoff.
+- ffprobe tag extraction, artist/album/genre upsert, artwork, AAC transcode, video thumbnail, HLS ladder.
+- sha256 verification + duplicate detection (pre-upload and in the worker); storage_usage accounting.
+- Owner-only signed stream URLs (`/stream/songs/:id`, `/stream/videos/:id`).
+
+Remaining:
+- S3 multipart uploads (files > 5 GB / resumable parts) and cleanup job for stale sessions.
+- Signed HLS playlist rewriting endpoint (video currently streams progressively).
+- Web: drag-drop/folder bulk upload tray; mobile picker.
 
 ## Phase 5 - Library, search, streaming
 - Songs/albums/artists/genres endpoints with keyset pagination and filters.

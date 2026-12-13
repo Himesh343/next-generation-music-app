@@ -43,8 +43,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
       if (typeof body === 'string') {
         message = body;
       } else if (body && typeof body === 'object') {
-        const b = body as { message?: unknown; code?: unknown };
+        const b = body as { message?: unknown; code?: unknown; details?: unknown; checks?: unknown };
         if (typeof b.code === 'string') code = b.code;
+        details = b.details ?? b.checks;
         if (Array.isArray(b.message)) {
           message = 'Validation failed';
           details = b.message;
