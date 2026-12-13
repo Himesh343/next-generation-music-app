@@ -66,3 +66,7 @@ export const usePlayer = create<PlayerState>((set, get) => ({
 }));
 
 export const selectCurrentTrack = (s: PlayerState): Track | null => s.queue[s.currentIndex] ?? null;
+
+// When react-native-track-player lands (dev build), subscribe to currentIndex changes and
+// resolve the audio source with getStreamUrl(track.id) from src/lib/media.ts, feeding
+// info.url / info.mimeType into TrackPlayer.add(). Nothing plays audio until then.
