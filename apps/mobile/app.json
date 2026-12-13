@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Resonate",
+    "slug": "resonate",
+    "scheme": "resonate",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0A0A0F",
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": { "typedRoutes": true },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.resonate.app",
+      "infoPlist": { "UIBackgroundModes": ["audio"] }
+    },
+    "android": { "package": "com.resonate.app" }
+  }
+}
