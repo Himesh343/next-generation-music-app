@@ -67,7 +67,16 @@ export interface RequestOptions {
   auth?: boolean;
 }
 
-export async function apiRequest<T>(path: string, opts: RequestOptions = {}, retried = false): Promise<T> {
+export async function apiRequest<T>(path: string, opts: RequestOptions = {}): Promise<T> {
+  return (await apiEnvelope<T>(path, opts)).data;
+}
+
+export interface Envelope<T> {
+  data: T;
+  meta?: { nextCursor?: string | null; limit?: number };
+}
+
+export async function apiEnvelope<T>(path: string, opts: RequestOptions = {}, retried = false): Promise<Envelope<T>> {
   const { method = 'GET', body, auth = true } = opts;
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -81,7 +90,7 @@ export async function apiRequest<T>(path: string, opts: RequestOptions = {}, ret
   }
 
   if (res.status === 401 && auth && !retried && (await refreshTokens())) {
-    return apiRequest<T>(path, opts, true);
+    return apiEnvelope<T>(path, opts, true);
   }
 
   const json: unknown = await res.json().catch(() => null);
@@ -89,7 +98,7 @@ export async function apiRequest<T>(path: string, opts: RequestOptions = {}, ret
     const err = (json as ApiErrorBody | null)?.error;
     throw new ApiError(res.status, err?.code ?? 'UNKNOWN', err?.message ?? `Request failed (${res.status})`, err?.details);
   }
-  return (json as ApiResponse<T>).data;
+  return (json ?? { data: undefined }) as Envelope<T>;
 }
 
 export const authApi = {
