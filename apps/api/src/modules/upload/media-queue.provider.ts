@@ -20,7 +20,7 @@ export class MediaQueue implements OnModuleDestroy {
 
   async enqueue(job: ProcessMediaJob): Promise<void> {
     await this.q.add('process', job, {
-      jobId: `${job.kind}:${job.mediaId}`, // idempotent: completing twice does not double-process
+      jobId: `${job.kind}-${job.mediaId}`, // idempotent: completing twice does not double-process
       attempts: 3,
       backoff: { type: 'exponential', delay: 10_000 },
       removeOnComplete: 1000,
