@@ -357,7 +357,7 @@ model Song {
   album        Album?     @relation(fields: [albumId], references: [id], onDelete: SetNull)
   genre        Genre?     @relation(fields: [genreId], references: [id], onDelete: SetNull)
   folder       Folder?    @relation(fields: [folderId], references: [id], onDelete: SetNull)
-  originalFile MediaFile  @relation("SongOriginal", fields: [originalFileId], references: [id], onDelete: Restrict)
+  originalFile MediaFile  @relation("SongOriginal", fields: [originalFileId], references: [id], onDelete: Cascade)
   streamFile   MediaFile? @relation("SongStream", fields: [streamFileId], references: [id], onDelete: SetNull)
   artwork      MediaFile? @relation("SongArtwork", fields: [artworkId], references: [id], onDelete: SetNull)
 
@@ -419,7 +419,7 @@ model Video {
   owner        User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   category     VideoCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   folder       Folder?        @relation(fields: [folderId], references: [id], onDelete: SetNull)
-  originalFile MediaFile      @relation("VideoOriginal", fields: [originalFileId], references: [id], onDelete: Restrict)
+  originalFile MediaFile      @relation("VideoOriginal", fields: [originalFileId], references: [id], onDelete: Cascade)
   hlsMaster    MediaFile?     @relation("VideoHls", fields: [hlsMasterId], references: [id], onDelete: SetNull)
   thumbnail    MediaFile?     @relation("VideoThumbnail", fields: [thumbnailId], references: [id], onDelete: SetNull)
 
