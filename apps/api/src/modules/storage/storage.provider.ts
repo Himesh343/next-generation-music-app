@@ -9,6 +9,10 @@ export interface StorageProvider {
   presignGet(key: string, expiresInSeconds: number, downloadName?: string): Promise<string>;
   head(key: string): Promise<{ sizeBytes: number; contentType?: string } | null>;
   delete(key: string): Promise<void>;
+  /** Streams an object to a local file (used by the media worker). */
+  downloadToFile(key: string, filePath: string): Promise<void>;
+  /** Uploads a local file (worker outputs: artwork, transcodes, HLS segments). */
+  uploadFile(key: string, filePath: string, contentType: string): Promise<{ sizeBytes: number }>;
   /** Readiness check used by /health/ready. */
   ping(): Promise<boolean>;
   readonly bucket: string;
