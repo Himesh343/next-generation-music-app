@@ -6,7 +6,7 @@
 | 2 | Foundation: monorepo, Docker Compose (Postgres/Redis/MinIO), NestJS skeleton, Prisma schema, shared package, CI | **Done** |
 | 3 | Auth + users | Backend **done** (register/login/refresh/logout/reset, users/settings, health); web and mobile auth screens scaffolded, wiring/polish remaining |
 | 4 | Upload and media processing | Backend **done** (uploads, worker, signed streaming); multipart, HLS playlist signing and upload UI remaining |
-| 5 | Library, search, streaming | Planned |
+| 5 | Library, search, streaming | API **done** (songs/albums/artists/genres, search, playlists, favorites, history, progress); web/mobile library UI remaining |
 | 6 | Playlists, favorites, history, queue, video | Planned |
 | 7 | Sync, devices, offline downloads, storage mgmt | Planned |
 | 8 | Hardening, observability, deployment | Planned |

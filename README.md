@@ -49,4 +49,5 @@ pnpm typecheck
 - Phase 3 (auth): API done (register, login, refresh-token rotation with reuse detection, logout, forgot/reset password, profile, settings). Web and mobile sign-in screens are wired to it.
 - Phase 4 (media infrastructure): API done. Direct-to-storage uploads (validation, quota, sha256 duplicate detection, size integrity check, retry, abort, bulk via batchId), BullMQ worker with FFmpeg (tags, artist/album/genre, artwork, AAC transcode for non-streamable audio, video thumbnail and HLS ladder), owner-only signed streaming URLs with Range seeking.
   - Not yet: S3 multipart for files over 5 GB, signed HLS playlist rewriting (video plays progressively for now), upload UI.
-- Next: Phase 5 music features (library listing, search, playlists, favorites, history). See [docs/roadmap.md](docs/roadmap.md).
+- Phase 5 (music features): API done. Keyset-paginated songs (recent / title / recently played, filters), albums, artists, genres, metadata editing, delete with storage accounting, trigram-backed search, playlists with fractional reordering, favorites, play history, recently played, continue listening.
+- Next: wire the web and mobile library, player and upload UIs to these APIs (Phase 5/7), then video features (Phase 6). See [docs/roadmap.md](docs/roadmap.md).

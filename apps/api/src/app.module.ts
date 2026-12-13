@@ -9,6 +9,11 @@ import { ConfigModule } from './config/config.module';
 import { HealthModule } from './health/health.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { StorageModule } from './modules/storage/storage.module';
+import { FavoritesModule } from './modules/favorites/favorites.module';
+import { HistoryModule } from './modules/history/history.module';
+import { MusicModule } from './modules/music/music.module';
+import { PlaylistsModule } from './modules/playlists/playlists.module';
+import { SearchModule } from './modules/search/search.module';
 import { StreamingModule } from './modules/streaming/streaming.module';
 import { UploadModule } from './modules/upload/upload.module';
 import { UsersModule } from './modules/users/users.module';
@@ -26,6 +31,11 @@ import { PrismaModule } from './prisma/prisma.module';
     UsersModule,
     UploadModule,
     StreamingModule,
+    MusicModule,
+    SearchModule,
+    PlaylistsModule,
+    FavoritesModule,
+    HistoryModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
