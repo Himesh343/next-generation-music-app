@@ -16,6 +16,7 @@ export interface User {
   id: string;
   email: string;
   displayName: string;
+  storage?: { usedBytes: string; quotaBytes: string; audioCount?: number; videoCount?: number };
   [key: string]: unknown;
 }
 export interface AuthResult {
@@ -34,7 +35,7 @@ export async function clearTokens() {
 export const getAccessToken = () => SecureStore.getItemAsync(ACCESS_KEY);
 export const getRefreshToken = () => SecureStore.getItemAsync(REFRESH_KEY);
 
-async function parse<T>(res: Response): Promise<T> {
+async function parse<T>(res: Response, whole = false): Promise<T> {
   let body: any = null;
   try {
     body = await res.json();
@@ -45,7 +46,7 @@ async function parse<T>(res: Response): Promise<T> {
     const e = body?.error ?? {};
     throw new ApiError(e.message ?? `Request failed (${res.status})`, res.status, e.code);
   }
-  return body?.data as T;
+  return (whole ? body : body?.data) as T;
 }
 
 async function raw(path: string, init: RequestInit, token: string | null): Promise<Response> {
@@ -85,6 +86,13 @@ export async function request<T>(path: string, init: RequestInit = {}, auth = tr
     res = await raw(path, init, await getAccessToken());
   }
   return parse<T>(res);
+}
+
+/** Like request(), but returns the whole `{ data, meta }` envelope (for cursor pagination). */
+export async function requestEnvelope<T, M = unknown>(path: string, init: RequestInit = {}): Promise<{ data: T; meta?: M }> {
+  let res = await raw(path, init, await getAccessToken());
+  if (res.status === 401 && (await refresh())) res = await raw(path, init, await getAccessToken());
+  return parse<{ data: T; meta?: M }>(res, true);
 }
 
 export const api = {

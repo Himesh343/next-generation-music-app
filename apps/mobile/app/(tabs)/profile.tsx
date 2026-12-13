@@ -2,6 +2,8 @@ import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../src/lib/api';
+import { formatBytes } from '../../src/lib/media';
+import { usePlayer } from '../../src/stores/player';
 import { EmptyState } from '../../src/components/EmptyState';
 import { colors, radii, spacing, typography } from '../../src/theme/tokens';
 
@@ -11,7 +13,8 @@ export default function Profile() {
   const { data, isLoading, error } = useQuery({ queryKey: ['me'], queryFn: api.me });
 
   async function logout() {
-    await api.logout();
+    await api.logout(); // clears secure-store tokens
+    usePlayer.getState().clear();
     qc.clear();
     router.replace('/(auth)/login');
   }
@@ -25,11 +28,18 @@ export default function Profile() {
       </View>
     );
   }
+  const storage = data.storage;
   return (
     <View style={styles.root}>
       <Text style={typography.title}>{data.displayName}</Text>
       <Text style={[typography.caption, { marginBottom: spacing.lg }]}>{data.email}</Text>
-      <Pressable accessibilityRole="button" onPress={logout} style={styles.btn}><Text style={styles.btnText}>Log out</Text></Pressable>
+      {storage ? (
+        <Text style={[typography.body, { marginBottom: spacing.lg }]}>
+          Storage used: {formatBytes(storage.usedBytes)}
+          {Number(storage.quotaBytes) > 0 ? ` of ${formatBytes(storage.quotaBytes)}` : ''}
+        </Text>
+      ) : null}
+      <Pressable accessibilityRole="button" onPress={logout} style={styles.btn}><Text style={styles.btnText}>Sign out</Text></Pressable>
     </View>
   );
 }
