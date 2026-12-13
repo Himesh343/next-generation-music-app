@@ -1,0 +1,10 @@
+@import './tokens.css';
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--text-md); }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+h1 { font-size: var(--text-xl); margin: 0 0 var(--space-4); }
+h2 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
+p { color: var(--muted); line-height: 1.5; }
+:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }

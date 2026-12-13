@@ -1,0 +1,50 @@
+# Production-style stack: everything in containers. Secrets come from .env.production
+# (copy .env.production.example). Managed Postgres/Redis/S3 can replace the infra
+# services by pointing the env vars elsewhere and removing them here.
+name: resonate-prod
+services:
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: .env.production
+    command: ["sh", "-c", "cd apps/api && npx prisma migrate deploy && node dist/main.js"]
+    ports: ["4000:4000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/api/v1/health/live"]
+      interval: 15s
+    restart: unless-stopped
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    env_file: .env.production
+    ports: ["3000:3000"]
+    depends_on: [api]
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    env_file: .env.production
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U resonate"], interval: 5s, retries: 10 }
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10 }
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data
+    env_file: .env.production
+    volumes: [miniodata:/data]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:

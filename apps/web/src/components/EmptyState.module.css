@@ -1,0 +1,3 @@
+.box { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius-card); padding: var(--space-6); text-align: center; }
+.box h2 { margin-bottom: var(--space-2); }
+.box p { margin: 0; }
